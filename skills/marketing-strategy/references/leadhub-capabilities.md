@@ -3,9 +3,12 @@
 This page describes what the Leadhub web app can do, so a proposal is not limited to what the analytics tools
 measure. Combine it with what the data of the business shows and with your own ideas.
 
-Some proposals can be made with the MCP write tools: audiences, popups, RFM profiles, and the email of a
-campaign with `edit_campaign_email` when the user asks for it. The user sets the rest up in the Leadhub web app
-at `https://app.leadhub.co/businesses/<business_id>/<page>`.
+Some proposals can be made with the MCP write tools: audiences, popups, RFM profiles, a one-off email campaign
+(`create_email_campaign`) or a copy of an email campaign (`duplicate_campaign`) as a draft, the name of a campaign,
+the segment and interest lists of an email or SMS campaign in draft with `set_campaign_targeting`, and the email of a
+campaign with `edit_campaign_email` when the user asks for it. The user sets the rest up in the Leadhub web app.
+Link the page for the user: the `web_app_url` of the business from `list_businesses` + `/<page>`. A campaign,
+email, popup, audience, or interest list a tool returns carries its own `web_app_url`.
 Whoever sets it up keeps campaigns, popups, and audience syncs as drafts or paused, and launches, schedules, sends,
 or syncs only after the user confirms that step: a launched popup is shown to the website's visitors, a launched
 campaign emails or texts real customers, and a sync sends the audience to the ad platform.
@@ -17,7 +20,7 @@ Some features are turned on per business. `list_businesses` returns them in `fea
 - `sms`: the user turns SMS on in the web app by finishing the SMS onboarding (`sms-onboarding/campaigns`).
 - `programmable_automation`, `programmable_automation_sms`: beta features. Leadhub support may let the business
   into the beta.
-- `popup_custom_html`, `facebook_ads`: Leadhub support turns them on.
+- `facebook_ads`: Leadhub support turns it on.
 
 What the tools cannot see: `list_campaigns` returns email, SMS, and popup campaigns only. A
 `programmable-automation` flow, a `targeted-ad` campaign, audience syncs, and connected ad accounts are not
@@ -58,6 +61,8 @@ visible. Before proposing one of those as missing, ask the user whether it alrea
   senders (`settings/senders`), sending domain (`settings/domain`).
 - Measure: `email_channel_statistics`, `email_campaign_performance`, `email_campaign_type_statistics`,
   `email_link_statistics`, `get_campaign_email_content`.
+- Show the user the email of a campaign: `get_campaign_email_preview`, a preview panel in the chat; read it yourself
+  with `get_campaign_email_content`.
 
 ## SMS (feature `sms`)
 
@@ -87,7 +92,7 @@ Its email and SMS steps are campaigns of type `transactional_emailing` and `tran
 `popup` campaigns show on the shop website, as an overlay popup or as a "weblayer" embedded in the page
 (an inline web form).
 - Objectives: lead generation (email), SMS lead generation (feature `sms`), deliver a message
-  (announcement or discount code), custom HTML (feature `popup_custom_html`), and the weblayer versions of these.
+  (announcement or discount code), custom HTML, and the weblayer versions of these.
   A privacy center teaser exists for businesses with the privacy dashboard.
 - Form fields: email, phone, first name, last name, birthday, consent checkbox, button; an optional teaser tab.
   A new lead joins the interest lists set on the popup (email lists, SMS lists for phone numbers),
@@ -125,7 +130,8 @@ Its email and SMS steps are campaigns of type `transactional_emailing` and `tran
 
 ## Analytics pages
 
-`analytics/orders`, `retention`, `products`, `web-traffic`, `emailing`, `sms`, `subscribers`, `rfm-analysis`.
+`analytics/orders`, `analytics/retention`, `analytics/products`, `analytics/web-traffic`, `analytics/emailing`, `analytics/sms`,
+`analytics/subscribers`, `analytics/rfm-analysis`.
 The MCP analytics tools return the same data; use them to find the gap a proposal closes.
 
 ## Examples of gaps

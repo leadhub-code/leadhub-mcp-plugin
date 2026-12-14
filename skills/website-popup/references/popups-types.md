@@ -11,7 +11,8 @@ and validation types). This text explains what they mean.
 What the popup is for:
 - `LEAD_GENERATION`, `SMS_LEAD_GENERATION`: collect an email or a phone number and subscribe it to interest lists.
 - `DELIVER_MESSAGE`: a message, an offer, or a link, without a form.
-- `CUSTOM_HTML`: the business writes the HTML itself. Read only through MCP. `WEBLAYER_NO_CODE` is not rendered.
+- `CUSTOM_HTML`: the HTML and CSS are written as pages (`create_custom_html_popup`, `update_custom_html_popup`;
+  read popups://custom-html). The usual way to make a new popup. `WEBLAYER_CUSTOM_HTML` is read only through MCP. `WEBLAYER_NO_CODE` is not rendered.
 - `PRIVACY_TEASER`: a cookie or privacy notice.
 - `WEBLAYER_*`: the same as a block placed inside the page instead of a window. A weblayer also has `selector`
   (CSS selector of the place in the page), `location`, and `isExclusive`.
@@ -30,6 +31,9 @@ values as strings such as "16px"), `locked` (the editor does not let the user de
   A call to action with a link ("Shop the sale") is a `TEXT` with a link, styled like a button
   (`backgroundColor`, `color`, `padding`, `borderRadius`).
 - `IMAGE`: `payload.src`, an https:// URL, and the same `payload.link`, `target`, and `closePopup` as a `TEXT`.
+  For an image from the user's computer, `upload_image` opens a panel in the chat where the user uploads it to
+  Leadhub, and you get its URL. For an image that is already online, `upload_image_from_url` copies it to Leadhub
+  and returns its URL; the preview panel shows only images stored in Leadhub.
   Every URL in a popup must be https://, also in CSS `url()` and `image-set()`; a style takes no CSS escapes.
 - `INPUT`: `payload.key` (`email`, `phone`, `firstname`, `lastname`), `payload.placeholder`,
   `actions.onChange` = `[{"type": "UPDATE"}]`.

@@ -7,13 +7,13 @@ This plugin brings your Leadhub account into Claude, ChatGPT, Gemini CLI, and Cu
 - Analyze how the shop, products, and email and SMS campaigns performed in any period, compared with an earlier one, including RFM segments and repeat purchases.
 - Find the customers you want to reach and save them as an audience.
 - Set up RFM profiles: the score buckets and the named customer segments of the RFM analysis.
-- Change the texts, buttons, and images of a campaign email.
-- Draft website popups and sign-up forms, choose where and to whom they show, and launch, pause, or archive them.
+- Create an email campaign as a draft, choose who gets it, change the texts, buttons, and images of its email, and send yourself a test email.
+- Draft website popups and sign-up forms, also in your own HTML design with your images, choose where and to whom they show, and launch, pause, or archive them.
 - Archive an automated email or SMS campaign, which stops it, or restore an archived one as paused.
 
-You stay in control: anything that overwrites, deletes, starts, or stops something (an audience, an RFM profile, a popup, or an automated campaign) waits for your confirmation. An email edit is saved as a new version in the Leadhub editor, and no email or SMS is ever sent. A changed audience that syncs to ad platforms is updated there too, and a deleted one is deleted there.
+You stay in control: anything that overwrites, deletes, starts, or stops something (an audience, an RFM profile, who gets a campaign, a popup, or an automated campaign) waits for your confirmation. A new campaign is a draft and an email edit is saved as a new version in the Leadhub editor. No campaign email or SMS is ever sent to customers; a test email goes only to your own Leadhub address. A changed audience that syncs to ad platforms is updated there too, and a deleted one is deleted there.
 
-Eleven workflows are bundled as skills: a period review, an email diagnosis, an SMS diagnosis, repeat-purchase retention, RFM segments, traffic, a campaign content review, a segmentation review, a marketing strategy, email editing, and a website popup.
+Twelve workflows are bundled as skills: a period review, an email diagnosis, an SMS diagnosis, repeat-purchase retention, RFM segments, traffic, a campaign content review, a segmentation review, a marketing strategy, a new email, email editing, and a website popup.
 
 You sign in with your Leadhub account. The plugin talks only to the Leadhub MCP server at `https://api.leadhub.co/mcp` and sees only the businesses your account can access.
 
