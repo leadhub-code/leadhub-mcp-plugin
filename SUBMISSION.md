@@ -39,6 +39,7 @@ Each tool has one of six sets of annotations (`lh_api/mcp/annotations.py`):
 | File | App | Role |
 | --- | --- | --- |
 | `.claude-plugin/plugin.json` | Claude Code, Cowork | plugin identity |
+| `.claude-plugin/icon.png` | Claude directory | listing icon, where the directory looks for it; the same image as `assets/logo.png`, which Cursor and ChatGPT use |
 | `.claude-plugin/marketplace.json` | Claude Code | makes the public repository a marketplace with this one plugin |
 | `.mcp.json` | Claude Code, Cowork | remote MCP URL (`type: http`) |
 | `.codex-plugin/plugin.json` | ChatGPT, Codex | identity, listing text, three starter prompts, review test cases and the release note for the ChatGPT review |

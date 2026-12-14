@@ -10,7 +10,7 @@
   "homepage": "https://www.leadhub.co",
   "repository": "https://github.com/leadhub-code/leadhub-mcp-plugin",
   "license": "LicenseRef-Proprietary",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://api.leadhub.co/mcp/docs",
   "supportUrl": "https://podpora.leadhub.co/",
   "privacyPolicyUrl": "https://www.leadhub.co/zasady-zpracovani-osobnich-udaju",
