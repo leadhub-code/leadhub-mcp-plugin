@@ -28,6 +28,11 @@ and with include_contacts_count how many contacts have each.
 - `values`: rules inside a block. Between two rules sits `{"key": "operator", "value": "and" | "or"}`.
   One block uses one operator.
 - A rule's `key` is the condition. `set: false` marks a rule the user has not finished configuring; it is ignored.
+- A range is a `gt` and an `lt` rule: "more than 2 days and less than 7 days ago" is `gt` 2 day and `lt` 7 day.
+  The writes save durations as the segment designer shows them: `gt` first, weeks as days, a reversed range swapped,
+  as it is evaluated the same, and a range in two units in one unit, the largest in which both values are whole
+  (48 hours to 7 days is saved as 2 to 7 days). The saved tree they return shows the result.
+  `validate_segment_query` warns about a reversed or one-second date range.
 - Conditions starting with `not_` are the negation of the same condition without the prefix.
   Never propose or save these `not_` forms, even when `list_segment_conditions` gives one as a negation_key:
   `not_known_for`, `not_first_purchase`, `not_last_purchase`, `not_average_purchase`, `not_orders_value_sum`,
