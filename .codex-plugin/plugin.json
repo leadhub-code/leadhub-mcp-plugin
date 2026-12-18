@@ -37,28 +37,28 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Business overview: compares the last 30 days with the previous 30 across orders, traffic, email, and SMS.",
-              "prompt": "Summarize this business for the last 30 days against the previous 30.",
-              "tools_triggered": "`list_businesses` when no business is selected yet, then `get_order_statistics`, `get_session_statistics`, `get_email_channel_statistics`, `get_sms_channel_statistics`, each for both periods",
+              "description": "Business overview: compares the last 30 days with the previous 30 across orders, email, and SMS.",
+              "prompt": "Summarize this business's orders, email, and SMS results for the last 30 days against the previous 30.",
+              "tools_triggered": "`list_businesses` when no business is selected yet, then `get_order_statistics`, `get_email_channel_statistics`, `get_sms_channel_statistics`, each for both periods",
               "expected_behavior": "One summary with both periods side by side. Counts change as a relative percent, rates in percentage points, money in the business primary currency."
             },
             {
               "description": "Email channel review: explains a change in email revenue between two periods.",
-              "prompt": "Explain why email revenue changed in the last 30 days compared with the previous 30.",
+              "prompt": "Explain why email revenue changed in the last 30 days compared with the previous 30, down to the campaign types and campaigns.",
               "tools_triggered": "`list_businesses` when no business is selected yet, then `get_email_channel_statistics` for both periods, `get_email_campaign_type_statistics`, `get_email_campaign_performance`, `get_email_link_statistics`",
-              "expected_behavior": "Names the campaign types and the best and worst campaigns behind the change. Does not bring up bounce statistics."
+              "expected_behavior": "Names the campaign types and the campaigns behind the change, with their revenue in both periods. Does not bring up bounce statistics."
             },
             {
-              "description": "Campaign lookup: finds the newest email campaign and its results.",
-              "prompt": "Find my latest email campaign and show its results.",
+              "description": "Campaign lookup: finds the most recently sent email campaign and its results.",
+              "prompt": "Find my latest sent email campaign and show its results.",
               "tools_triggered": "`list_businesses` when no business is selected yet, then `list_campaigns` with an email campaign type, then `get_campaign_statistics`",
-              "expected_behavior": "Names the newest email campaign and when it was created, then its recipients, opens, clicks, and order revenue."
+              "expected_behavior": "Names the most recently sent email campaign, then its recipients, opens, clicks, and order revenue. Drafts are skipped."
             },
             {
               "description": "Popup design: designs a custom HTML newsletter sign-up popup with a discount code in the brand colors and stops before saving it.",
-              "prompt": "Design a newsletter sign-up popup for our shop's website in Leadhub that offers 10 % off the first order with the code WELCOME10, in our brand colors: dark green #1F4D3A and cream #F7F1E3.",
+              "prompt": "Design a new newsletter sign-up popup for our shop's website in Leadhub that offers 10 % off the first order with the code WELCOME10, in our brand colors: dark green #1F4D3A and cream #F7F1E3. Show me a preview before you save it.",
               "tools_triggered": "`list_businesses` when no business is selected yet, then the popup notes (the skill's references or `get_reference`), `list_interest_lists` for the email list, `get_web_page_design` when it measures the shop's look, and `validate_custom_html_popup`; `create_custom_html_popup` only after the user approves",
-              "expected_behavior": "Shows the popup design with the offer, the code, the brand colors, and an email field that subscribes to an email interest list, and asks for approval before saving it. Nothing is saved or launched before that, so no visitor sees it."
+              "expected_behavior": "Shows the popup design in the preview panel with the offer, the code, the brand colors, and an email field that subscribes to an email interest list, and asks for approval before saving it. When the shop already has a popup with the same offer, it may first ask whether to design a new one or change that one. Nothing is saved or launched before that, so no visitor sees it."
             },
             {
               "description": "Email design: changes the buttons of the newest newsletter and saves a new revision without sending anything.",
