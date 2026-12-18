@@ -13,7 +13,7 @@ This plugin brings your Leadhub account into Claude, ChatGPT, Gemini CLI, and Cu
 
 You stay in control: anything that overwrites, deletes, starts, or stops something (an audience, an RFM profile, who gets a campaign, a popup, or an automated campaign) waits for your confirmation. A new campaign is a draft and an email edit is saved as a new version in the Leadhub editor. No campaign email or SMS is ever sent to customers; a test email goes only to your own Leadhub address. A changed audience that syncs to ad platforms is updated there too, and a deleted one is deleted there.
 
-Twelve workflows are bundled as skills: a period review, an email diagnosis, an SMS diagnosis, repeat-purchase retention, RFM segments, traffic, a campaign content review, a segmentation review, a marketing strategy, a new email, email editing, and a website popup.
+Thirteen workflows are bundled as skills. Reviews: KPIs, the email channel, the SMS channel, campaigns, segments, RFM, retention, and traffic. Design: emails, popups, segments, and RFM profiles. And a marketing plan.
 
 You sign in with your Leadhub account. The plugin talks only to the Leadhub MCP server at `https://api.leadhub.co/mcp` and sees only the businesses your account can access.
 
@@ -32,7 +32,7 @@ In an older version, add the marketplace first, then install the plugin:
 /plugin install leadhub@leadhub
 ```
 
-Then try `/leadhub:period-review`.
+Then try `/leadhub:kpi-review`.
 
 Claude apps (web, desktop, mobile) and Cowork: install Leadhub from the Claude directory, or add a custom connector with the URL `https://api.leadhub.co/mcp`. The workflows are available there as prompts from the server.
 

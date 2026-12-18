@@ -7,7 +7,7 @@ Read `references/comparisons.md` and `references/metrics.md`.
 
 The question is where visits come from, which of them convert, and how that compares with the period before.
 
-A good start: `session_statistics` for the total and grouped by source and medium, `session_statistics_trend` for the shape of the range, `journey_stats`, and `transition_matrix`. Use what the question needs.
+A good start: `get_session_statistics` for the total and grouped by source and medium, `get_session_statistics_trend` for the shape of the range, `get_journey_statistics`, and `get_channel_transition_matrix`. Use what the question needs.
 
 The comparison is a second call with the previous period, not a parameter.
 

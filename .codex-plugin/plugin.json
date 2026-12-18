@@ -15,7 +15,7 @@
   "interface": {
     "displayName": "Leadhub",
     "shortDescription": "E-shop campaigns and analytics",
-    "longDescription": "Leadhub is a marketing automation platform for e-shops. It collects orders, products, and website visits from the shop, builds customer segments and RFM profiles from them, and reaches customers with targeted email and SMS campaigns, automated journeys, and popups. Every campaign is measured by the orders and revenue it brings.\n\nThis plugin brings your Leadhub account into the chat. Today it can:\n\u2022 Analyze how the shop, products, and email and SMS campaigns performed in any period, compared with an earlier one, including RFM segments and repeat purchases.\n\u2022 Find the customers you want to reach and save them as an audience.\n\u2022 Set up RFM profiles: the score buckets and the named customer segments of the RFM analysis.\n\u2022 Prepare email campaigns as drafts, choose who gets them, rename or copy them, and archive or restore automated email and SMS campaigns.\n\u2022 Edit campaign emails: the texts, buttons, images, and layout, and send yourself a test email.\n\u2022 Draft website popups and sign-up forms, also in your own HTML design with your images, choose where and to whom they show, and launch, pause, or archive them.\n\nYou stay in control: anything that overwrites, deletes, starts, or stops something (an audience, an RFM profile, who gets a campaign, a popup, or an automated campaign) waits for your confirmation. A new campaign is a draft and an email edit is saved as a new version in the Leadhub editor. No campaign email or SMS is ever sent to customers; a test email goes only to your own Leadhub address.\n\nIncludes twelve ready workflows, from a period review and RFM segmentation to campaign content, email editing, and website popups.",
+    "longDescription": "Leadhub is a marketing automation platform for e-shops. It collects orders, products, and website visits from the shop, builds customer segments and RFM profiles from them, and reaches customers with targeted email and SMS campaigns, automated journeys, and popups. Every campaign is measured by the orders and revenue it brings.\n\nThis plugin brings your Leadhub account into the chat. Today it can:\n\u2022 Analyze how the shop, products, and email and SMS campaigns performed in any period, compared with an earlier one, including RFM segments and repeat purchases.\n\u2022 Find the customers you want to reach and save them as an audience.\n\u2022 Set up RFM profiles: the score buckets and the named customer segments of the RFM analysis.\n\u2022 Prepare email campaigns as drafts, choose who gets them, rename or copy them, and archive or restore automated email and SMS campaigns.\n\u2022 Edit campaign emails: the texts, buttons, images, and layout, and send yourself a test email.\n\u2022 Draft website popups and sign-up forms, also in your own HTML design with your images, choose where and to whom they show, and launch, pause, or archive them.\n\nYou stay in control: anything that overwrites, deletes, starts, or stops something (an audience, an RFM profile, who gets a campaign, a popup, or an automated campaign) waits for your confirmation. A new campaign is a draft and an email edit is saved as a new version in the Leadhub editor. No campaign email or SMS is ever sent to customers; a test email goes only to your own Leadhub address.\n\nIncludes thirteen ready workflows: reviews of KPIs, channels, campaigns, segments, RFM, retention, and traffic, design of emails, popups, segments, and RFM profiles, and a marketing plan.",
     "developerName": "Leadhub",
     "websiteURL": "https://www.leadhub.co",
     "supportURL": "https://podpora.leadhub.co/",
@@ -28,7 +28,7 @@
     "defaultPrompt": [
       "Summarize this business for the last 30 days against the previous 30.",
       "Explain why email revenue changed in the last 30 days compared with the previous 30.",
-      "Create a popup that offers 10 % off the first order for a newsletter signup."
+      "Design a sign-up popup in Leadhub: 10 % off the first order with code WELCOME10, colors #1F4D3A and #F7F1E3."
     ]
   },
   "extensions": {
@@ -39,13 +39,13 @@
             {
               "description": "Business overview: compares the last 30 days with the previous 30 across orders, traffic, email, and SMS.",
               "prompt": "Summarize this business for the last 30 days against the previous 30.",
-              "tools_triggered": "`list_businesses` when no business is selected yet, then `order_statistics`, `session_statistics`, `email_channel_statistics`, `sms_channel_statistics`, each for both periods",
+              "tools_triggered": "`list_businesses` when no business is selected yet, then `get_order_statistics`, `get_session_statistics`, `get_email_channel_statistics`, `get_sms_channel_statistics`, each for both periods",
               "expected_behavior": "One summary with both periods side by side. Counts change as a relative percent, rates in percentage points, money in the business primary currency."
             },
             {
-              "description": "Email diagnosis: explains a change in email revenue between two periods.",
+              "description": "Email channel review: explains a change in email revenue between two periods.",
               "prompt": "Explain why email revenue changed in the last 30 days compared with the previous 30.",
-              "tools_triggered": "`list_businesses` when no business is selected yet, then `email_channel_statistics` for both periods, `email_campaign_type_statistics`, `email_campaign_performance`, `email_link_statistics`",
+              "tools_triggered": "`list_businesses` when no business is selected yet, then `get_email_channel_statistics` for both periods, `get_email_campaign_type_statistics`, `get_email_campaign_performance`, `get_email_link_statistics`",
               "expected_behavior": "Names the campaign types and the best and worst campaigns behind the change. Does not bring up bounce statistics."
             },
             {
@@ -55,13 +55,13 @@
               "expected_behavior": "Names the newest email campaign and when it was created, then its recipients, opens, clicks, and order revenue."
             },
             {
-              "description": "Website popup: drafts a newsletter sign-up popup with a discount and stops before the launch.",
-              "prompt": "Create a popup that offers 10 % off the first order for a newsletter signup.",
-              "tools_triggered": "`list_businesses` when no business is selected yet, then `interest_lists` for the email list, `create_popup_draft` or `create_popup_from_template`, and `validate_popup_launch`; `get_reference`, `get_popup_definitions`, `update_popup_content`, and `set_popup_rules` when the draft needs them",
-              "expected_behavior": "Saves a popup draft with the offer, an email field that subscribes to an email interest list, and display rules, then shows the copy, the rules, and the audience and asks for approval. The popup is not launched, so no visitor sees it."
+              "description": "Popup design: designs a custom HTML newsletter sign-up popup with a discount code in the brand colors and stops before saving it.",
+              "prompt": "Design a newsletter sign-up popup for our shop's website in Leadhub that offers 10 % off the first order with the code WELCOME10, in our brand colors: dark green #1F4D3A and cream #F7F1E3.",
+              "tools_triggered": "`list_businesses` when no business is selected yet, then the popup notes (the skill's references or `get_reference`), `list_interest_lists` for the email list, `get_web_page_design` when it measures the shop's look, and `validate_custom_html_popup`; `create_custom_html_popup` only after the user approves",
+              "expected_behavior": "Shows the popup design with the offer, the code, the brand colors, and an email field that subscribes to an email interest list, and asks for approval before saving it. Nothing is saved or launched before that, so no visitor sees it."
             },
             {
-              "description": "Email editing: changes the buttons of the newest newsletter and saves a new revision without sending anything.",
+              "description": "Email design: changes the buttons of the newest newsletter and saves a new revision without sending anything.",
               "prompt": "Make the buttons in my latest newsletter green.",
               "tools_triggered": "`list_businesses` when no business is selected yet, then `list_campaigns` with targeted-emailing, `get_email_editing_guide`, `get_campaign_email_for_editing`, `edit_campaign_email`, then `get_campaign_email_content` with the newest editor revision, and `get_campaign_email_preview` to show the changed email",
               "expected_behavior": "Says which buttons it will change, saves one new revision of the email in the Leadhub email editor, and reports what changed and, from the campaign state, whether and when recipients get it. Nothing is launched, scheduled, or sent."
@@ -84,7 +84,7 @@
         }
       },
       "publication": {
-        "release_notes": "First directory release. Reads Leadhub businesses, campaigns, products, interest lists, RFM, and analytics. Creates, edits, copies, and deletes audiences, and creates, edits, deletes, and restores RFM profiles. Creates email campaigns as drafts, sets who gets them, and edits their emails: a change saves a new revision in the Leadhub email editor and never sends the campaign; a test email goes only to the user's own address. Drafts, edits, launches, pauses, and archives website popups, also in custom HTML with uploaded images, and archives or restores automated email and SMS campaigns. Anything that overwrites, deletes, starts, or stops something is confirmed by the user first. Includes twelve workflows for analytics, campaign content, segmentation, marketing strategy, new emails, email editing, and website popups."
+        "release_notes": "First directory release. Reads Leadhub businesses, campaigns, products, interest lists, RFM, and analytics. Creates, edits, copies, and deletes audiences, and creates, edits, deletes, and restores RFM profiles. Creates email campaigns as drafts, sets who gets them, and edits their emails: a change saves a new revision in the Leadhub email editor and never sends the campaign; a test email goes only to the user's own address. Drafts, edits, launches, pauses, and archives website popups, also in custom HTML with uploaded images, and archives or restores automated email and SMS campaigns. Anything that overwrites, deletes, starts, or stops something is confirmed by the user first. Includes thirteen workflows: reviews of KPIs, channels, campaigns, segments, RFM, retention, and traffic, design of emails, popups, segments, and RFM profiles, and a marketing plan."
       }
     }
   }

@@ -1,0 +1,11 @@
+interface:
+  display_name: "Segment design"
+  short_description: "Build a segment and save it as an audience or campaign recipients."
+  default_prompt: "Save an audience of customers who ordered at least twice in the last year."
+dependencies:
+  tools:
+    - type: mcp
+      value: leadhub
+      description: Leadhub MCP server
+      transport: streamable_http
+      url: https://api.leadhub.co/mcp

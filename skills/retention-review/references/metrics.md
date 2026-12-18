@@ -5,7 +5,7 @@ It is not in cents. `get_campaign_statistics` is the exception: its `*_revenue_c
 and it is a different dataset (see campaign categories).
 
 Every rate the analytics tools return is percent from 0 to 100. 12.5 is 12.5%.
-That covers the `email_*` and `sms_*` tools, the campaign stats tools (`targeted_emailing_campaign_stats` and
+That covers the `get_email_*` and `get_sms_*` tools, the campaign stats tools (`get_targeted_email_campaign_statistics` and
 the like), and `overall_return_rate_pct`. `revenue_share` is the same kind of percent: attributed revenue
 divided by all order revenue, times 100.
 
@@ -13,7 +13,7 @@ Engagement is not the same act on both channels. On email, engagement is an open
 `engagement_rate` follows that. Email also has `open_rate`. SMS does not.
 
 `attributed_revenue` is revenue the attribution model assigns to the channel. `orders_revenues` from
-`order_statistics` is all order revenue, whether or not a message was involved.
+`get_order_statistics` is all order revenue, whether or not a message was involved.
 
 `attributed_revenue_per_thousand_sent` is attributed revenue divided by sends, times 1000.
 The send count comes from message statistics, not from the attribution call.

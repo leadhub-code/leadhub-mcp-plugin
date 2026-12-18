@@ -1,0 +1,11 @@
+interface:
+  display_name: "RFM design"
+  short_description: "Set the score bounds and the named segments of an RFM profile."
+  default_prompt: "Set up RFM so that Champions are only the top 5 % of customers."
+dependencies:
+  tools:
+    - type: mcp
+      value: leadhub
+      description: Leadhub MCP server
+      transport: streamable_http
+      url: https://api.leadhub.co/mcp

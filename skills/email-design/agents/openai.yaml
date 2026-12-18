@@ -1,0 +1,11 @@
+interface:
+  display_name: "Email design"
+  short_description: "Create a campaign email or change its texts, buttons, images, and layout."
+  default_prompt: "Create a newsletter about our spring sale with recommended products."
+dependencies:
+  tools:
+    - type: mcp
+      value: leadhub
+      description: Leadhub MCP server
+      transport: streamable_http
+      url: https://api.leadhub.co/mcp

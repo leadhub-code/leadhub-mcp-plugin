@@ -7,7 +7,7 @@ Read `references/metrics.md`.
 
 The question is how first-time buyers come back.
 
-`repeat_purchase_cycle` shows how fast they return and `first_purchase_cohorts` how cohorts retain and spend; other order tools can fill in the picture.
+`get_repeat_purchase_cycle` shows how fast they return and `get_first_purchase_cohorts` how cohorts retain and spend; other order tools can fill in the picture.
 
 Worth a look, for example: when most returns happen, and whether later cohorts do better or worse than earlier ones. LTV is in the business primary currency from `list_businesses`.
 
