@@ -32,7 +32,7 @@ The conditions of a group combine with the group `operator`; the groups combine 
 | `EXIT_INTENT` | `{}` | the visitor moves to leave the page |
 | `CART_VALUE` | `{"operator": <eq, neq, gt, gte, lt, lte>, "value": <number>}` | the cart value, in the shop currency |
 | `DISPLAY_WIDTH` | `{"operator": <eq, neq, gt, gte, lt, lte, btw>, "value": <pixels>}` | screen width; `lt` 768 = phones, `btw` takes `[min, max]` |
-| `GLOBAL_VARIABLE` | `{"path": "<window.path>", "operator": <def, undef, eq, neq>, "value": <eq, neq>}` | a page variable |
+| `GLOBAL_VARIABLE` | `{"path": "<page variable path>", "operator": <def, undef, eq, neq>, "value": <eq, neq>}` | a page variable |
 
 `URL_MATCH` compares the whole URL, `URL_MATCH_REGEX` takes a regular expression. One condition holds one value;
 for several URLs add several conditions to an OR group.

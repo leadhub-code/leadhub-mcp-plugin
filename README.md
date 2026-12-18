@@ -17,17 +17,9 @@ Thirteen workflows are bundled as skills. Reviews: KPIs, the email channel, the 
 
 You sign in with your Leadhub account. The plugin talks only to the Leadhub MCP server at `https://api.leadhub.co/mcp` and sees only the businesses your account can access.
 
-## Install
+## Get Leadhub
 
-Claude Code: install Leadhub from the Claude plugin directory, or from the Leadhub marketplace:
-
-```
-/plugin install leadhub --marketplace leadhub-code/leadhub-mcp-plugin
-```
-
-Then try `/leadhub:kpi-review`.
-
-Claude apps (web, desktop, mobile) and Cowork: install Leadhub from the Claude directory, or add a custom connector with the URL `https://api.leadhub.co/mcp`. The workflows are available there as prompts from the server.
+Claude Code, Claude apps (web, desktop, mobile), and Cowork: add Leadhub from the Claude directory. In Claude apps you can also add a custom connector with the URL `https://api.leadhub.co/mcp`; the workflows are available there as prompts from the server.
 
 This branch holds only the files Claude reads. The plugin for ChatGPT, Gemini CLI, and Cursor is on the `main` branch.
 
